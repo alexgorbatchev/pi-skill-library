@@ -49,7 +49,7 @@
   "scripts": {
     "fix": "bun --bun oxfmt --write .",
     "check": "bun --bun oxfmt --check . && bun --bun oxlint . && tsc --noEmit && ts-unused check tsconfig.json",
-    "test": "PI_OFFLINE=1 bun x pi --no-extensions -e ./src/index.ts --list-models > /dev/null 2>&1",
+    "test": "bun scripts/run-isolated-pi.ts bun test",
     "test:local": "bun x pi -e ./src/index.ts"
   }
 }
