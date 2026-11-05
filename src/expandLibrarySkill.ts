@@ -1,4 +1,4 @@
-import { type Skill, stripFrontmatter } from "@mariozechner/pi-coding-agent";
+import { type Skill, stripFrontmatter } from "@earendil-works/pi-coding-agent";
 import { readFile } from "node:fs/promises";
 
 export async function expandLibrarySkill(skill: Skill, args: string): Promise<string> {

@@ -1,4 +1,4 @@
-import type { Theme } from "@mariozechner/pi-coding-agent";
+import type { Theme } from "@earendil-works/pi-coding-agent";
 import { groupLibrarySummariesByScope } from "./groupLibrarySummariesByScope.js";
 import { replaceHomeDirectoryWithTilde } from "./replaceHomeDirectoryWithTilde.js";
 import type { ILibraryReportDetails } from "./types.js";

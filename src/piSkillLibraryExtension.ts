@@ -1,6 +1,6 @@
-import type { ImageContent, TextContent } from "@mariozechner/pi-ai";
-import type { ExtensionAPI, ExtensionContext, InputEventResult, Theme } from "@mariozechner/pi-coding-agent";
-import { Box, Text } from "@mariozechner/pi-tui";
+import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+import type { ExtensionAPI, ExtensionContext, InputEventResult, Theme } from "@earendil-works/pi-coding-agent";
+import { Box, Text } from "@earendil-works/pi-tui";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createLibraryReport } from "./createLibraryReport.js";
@@ -122,7 +122,7 @@ export default function piSkillLibraryExtension(pi: ExtensionAPI): void {
     invalidateLibrarySkillDiscovery();
     const librarySkillDiscovery = await refreshLibrarySkillDiscovery(ctx.cwd);
 
-    const isInitialOrReload = isSessionStartEvent(event) && (event.reason === "startup" || event.reason === "reload");
+    const isInitialOrReload = event.reason === "startup" || event.reason === "reload";
     if (isInitialOrReload && ctx.hasUI) {
       sendLibraryReport(createLibraryReportDetails(librarySkillDiscovery));
     }
@@ -209,22 +209,4 @@ function createTransformInputEventResult(text: string): TransformInputEventResul
     action: "transform",
     text,
   };
-}
-
-interface ISessionStartEvent {
-  // @ts-unused-ignore shape matched from pi extension session_start event
-  type: "session_start";
-  // @ts-unused-ignore shape matched from pi extension session_start event
-  reason: "startup" | "reload" | "new" | "resume" | "fork";
-}
-
-function isSessionStartEvent(event: unknown): event is ISessionStartEvent {
-  return (
-    typeof event === "object" &&
-    event !== null &&
-    "type" in event &&
-    event.type === "session_start" &&
-    "reason" in event &&
-    typeof event.reason === "string"
-  );
 }

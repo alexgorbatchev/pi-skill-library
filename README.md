@@ -4,6 +4,8 @@
 
 ## Install
 
+Requires Pi 1.x (1.5 or newer) from `@earendil-works` and [Node.js](https://nodejs.org) 22.19 or newer.
+
 ```bash
 pi install npm:@alexgorbatchev/pi-skill-library
 ```

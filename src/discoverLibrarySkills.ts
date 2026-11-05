@@ -5,7 +5,7 @@ import {
   type ResourceDiagnostic,
   SettingsManager,
   type Skill,
-} from "@mariozechner/pi-coding-agent";
+} from "@earendil-works/pi-coding-agent";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
